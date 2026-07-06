@@ -1,0 +1,25 @@
+# Example: generate release notes automatically when you push a version tag.
+# Copy this into your own repo at .github/workflows/changelog.yml
+name: Changelog
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history + tags so the range can be computed
+
+      - id: notes
+        uses: ebroadwayAI/commit-changelog-action@v1
+
+      - name: Create GitHub Release with generated notes
+        uses: softprops/action-gh-release@v2
+        with:
+          body: ${{ steps.notes.outputs.changelog }}

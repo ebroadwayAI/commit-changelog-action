@@ -1,0 +1,32 @@
+{
+  "name": "commit-changelog-action",
+  "version": "1.0.0",
+  "description": "Generate grouped release notes (New / Improved / Fixed) from your Conventional Commits. Zero dependencies. By ChangeNote.",
+  "main": "index.js",
+  "bin": {
+    "commit-changelog": "index.js"
+  },
+  "scripts": {
+    "test": "node index.js --to HEAD"
+  },
+  "keywords": [
+    "changelog",
+    "release-notes",
+    "conventional-commits",
+    "github-action",
+    "changelog-generator",
+    "release",
+    "semver",
+    "git"
+  ],
+  "homepage": "https://www.mychangenote.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ebroadwayAI/commit-changelog-action.git"
+  },
+  "author": "ChangeNote (EbroadwayAI)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

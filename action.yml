@@ -1,0 +1,32 @@
+name: 'Commit Changelog Generator'
+description: 'Generate grouped release notes (New / Improved / Fixed) from your Conventional Commits. Zero dependencies.'
+author: 'ChangeNote'
+branding:
+  icon: 'file-text'
+  color: 'orange'
+
+inputs:
+  from:
+    description: 'Git ref to start from (default: most recent tag before `to`).'
+    required: false
+    default: ''
+  to:
+    description: 'Git ref to end at.'
+    required: false
+    default: 'HEAD'
+  output:
+    description: 'Optional file path to write the changelog markdown to.'
+    required: false
+    default: ''
+  heading:
+    description: 'Optional custom heading for the changelog section.'
+    required: false
+    default: ''
+
+outputs:
+  changelog:
+    description: 'The generated changelog in Markdown.'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
